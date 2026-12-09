@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           record_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -101,6 +103,7 @@ export type Database = {
           name: string
           org_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -135,8 +138,9 @@ export type Database = {
           rate: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
-          amount?: number | null
+          amount?: never
           created_at?: string
           description: string
           discount?: number | null
@@ -147,7 +151,7 @@ export type Database = {
           sort_order?: number
         }
         Update: {
-          amount?: number | null
+          amount?: never
           created_at?: string
           description?: string
           discount?: number | null
@@ -182,6 +186,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           brand_font?: string | null
@@ -223,6 +228,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -270,6 +276,7 @@ export type Database = {
           proposal_id: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -300,26 +307,27 @@ export type Database = {
       }
       proposal_versions: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
-          pricing: Json
+          pricing: NonNullable<Json>
           proposal_id: string
           version_number: number
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
-          pricing?: Json
+          pricing?: NonNullable<Json>
           proposal_id: string
           version_number: number
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
-          pricing?: Json
+          pricing?: NonNullable<Json>
           proposal_id?: string
           version_number?: number
         }
@@ -336,14 +344,14 @@ export type Database = {
       proposals: {
         Row: {
           client_id: string | null
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           department_id: string | null
           discount_total: number | null
           id: string
           notes: string | null
           org_id: string | null
-          pricing: Json
+          pricing: NonNullable<Json>
           share_expires_at: string | null
           share_id: string | null
           share_password_hash: string | null
@@ -358,16 +366,17 @@ export type Database = {
           valid_until: string | null
           version_number: number
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           department_id?: string | null
           discount_total?: number | null
           id?: string
           notes?: string | null
           org_id?: string | null
-          pricing?: Json
+          pricing?: NonNullable<Json>
           share_expires_at?: string | null
           share_id?: string | null
           share_password_hash?: string | null
@@ -384,14 +393,14 @@ export type Database = {
         }
         Update: {
           client_id?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           department_id?: string | null
           discount_total?: number | null
           id?: string
           notes?: string | null
           org_id?: string | null
-          pricing?: Json
+          pricing?: NonNullable<Json>
           share_expires_at?: string | null
           share_id?: string | null
           share_password_hash?: string | null
@@ -441,39 +450,40 @@ export type Database = {
         Row: {
           category: Database["public"]["Enums"]["template_category"]
           created_at: string
-          default_pricing_items: Json
+          default_pricing_items: NonNullable<Json>
           description: string | null
           id: string
           is_default: boolean
           name: string
           org_id: string | null
-          sections: Json
+          sections: NonNullable<Json>
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["template_category"]
           created_at?: string
-          default_pricing_items?: Json
+          default_pricing_items?: NonNullable<Json>
           description?: string | null
           id?: string
           is_default?: boolean
           name: string
           org_id?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
           updated_at?: string
           user_id?: string | null
         }
         Update: {
           category?: Database["public"]["Enums"]["template_category"]
           created_at?: string
-          default_pricing_items?: Json
+          default_pricing_items?: NonNullable<Json>
           description?: string | null
           id?: string
           is_default?: boolean
           name?: string
           org_id?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
           updated_at?: string
           user_id?: string | null
         }
@@ -493,6 +503,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
