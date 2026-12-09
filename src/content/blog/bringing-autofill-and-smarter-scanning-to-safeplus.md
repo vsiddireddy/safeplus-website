@@ -1,6 +1,6 @@
 ---
-title: "Why Your Vault Shouldn't Live in the Cloud"
-description: "Every cloud vault keeps a copy of your most sensitive documents on someone else's server. Here's what actually changes when everything stays on your phone."
+title: "Bringing AutoFill and Smarter Scanning to SafePlus"
+description: "Scan your cards and IDs faster and more accurately, then fill them, along with your passwords, into any app with a tap. Plus easy password imports and a private way to move your vault to a new phone."
 date: 2026-12-08
 icon: CloudOff
 image: november-2026-release
