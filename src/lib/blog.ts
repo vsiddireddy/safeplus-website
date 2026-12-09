@@ -5,6 +5,7 @@
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { format, parseISO } from "date-fns";
+import novemberRelease from "@/assets/safeplus-november-2026-release.webp.asset.json";
 
 export type BlogPost = {
   slug: string;
@@ -12,7 +13,14 @@ export type BlogPost = {
   description: string;
   date: string;
   icon: string;
+  image: string;
   html: string;
+};
+
+// Cover images a post can point at from its frontmatter (`image: <key>`). The URLs
+// come from CDN asset pointers, so the Markdown files stay plain text.
+const IMAGES: Record<string, string> = {
+  "november-2026-release": novemberRelease.url,
 };
 
 const raw = import.meta.glob("/src/content/blog/*.md", {
@@ -45,6 +53,7 @@ export const posts: BlogPost[] = Object.entries(raw)
       description: data.description ?? "",
       date: data.date ?? "",
       icon: data.icon ?? "Shield",
+      image: data.image ? IMAGES[data.image] ?? "" : "",
       html: DOMPurify.sanitize(marked.parse(body) as string),
     };
   })

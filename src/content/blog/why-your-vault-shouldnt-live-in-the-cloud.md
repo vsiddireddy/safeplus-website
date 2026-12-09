@@ -3,6 +3,7 @@ title: "Why Your Vault Shouldn't Live in the Cloud"
 description: "Every cloud vault keeps a copy of your most sensitive documents on someone else's server. Here's what actually changes when everything stays on your phone."
 date: 2026-12-08
 icon: CloudOff
+image: november-2026-release
 ---
 
 ## The copy you can't delete

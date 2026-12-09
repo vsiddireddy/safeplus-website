@@ -51,7 +51,15 @@ export default function BlogPost() {
           Back to the blog
         </Link>
 
-        <BlogThumb icon={post.icon} className="mt-6 h-48 rounded-3xl sm:h-64" />
+        {post.image ? (
+          <img
+            src={post.image}
+            alt={post.title}
+            className="mx-auto mt-6 block max-h-[520px] w-auto max-w-full rounded-3xl"
+          />
+        ) : (
+          <BlogThumb icon={post.icon} className="mt-6 h-48 rounded-3xl sm:h-64" />
+        )}
 
         <p className="mt-8 text-sm text-muted-foreground">{formatDate(post.date)}</p>
         <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">

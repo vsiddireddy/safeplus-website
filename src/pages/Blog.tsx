@@ -35,7 +35,7 @@ export default function Blog() {
               to={`/blog/${post.slug}`}
               className="group grid items-center gap-5 sm:grid-cols-[260px_1fr] sm:gap-8"
             >
-              <BlogThumb icon={post.icon} />
+              <BlogThumb icon={post.icon} image={post.image} alt={post.title} />
               <div>
                 <p className="text-sm text-muted-foreground">{formatDate(post.date)}</p>
                 <h2 className="mt-1 font-display text-2xl font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-[#f48e39] sm:text-3xl">
