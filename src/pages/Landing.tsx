@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HelpCircle, Moon, Sun } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { HelpCircle } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   FileText,
@@ -34,6 +34,10 @@ import {
 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { useTheme } from "@/hooks/use-theme";
+import { usePageMeta } from "@/lib/seo";
 import logo from "@/assets/logo.png";
 import appStoreBadge from "@/assets/app-store-badge.svg";
 import googlePlayBadge from "@/assets/google-play-badge.svg";
@@ -131,16 +135,22 @@ const storedItems = [
 export default function Landing() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { hash } = useLocation();
 
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.localStorage.getItem("theme") === "dark";
+  const { isDark } = useTheme();
+
+  usePageMeta({
+    title: "SafePlus: Your Personal Local Vault",
+    description:
+      "SafePlus is a private, offline vault for your iPhone and Android. Store cards, IDs, passwords, subscriptions, and tasks locally — no cloud, no account required.",
+    path: "/",
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    window.localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+    if (hash === "#get-the-app") {
+      document.getElementById("get-the-app")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [hash]);
 
   useEffect(() => {
     [heroLeftDark, heroLeftLight, heroMidDark, heroMidLight, heroRightDark, heroRightLight, appIdDark, appIdLight, passportDark, passportLight, passwordHomeDark, passwordHomeLight, subDark, subLight, taskDark, taskLight].forEach((src) => {
@@ -157,48 +167,7 @@ export default function Landing() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       {/* Nav */}
-      <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-lg">
-        <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            <img src={logo} alt="SafePlus logo" className="h-8 w-8 rounded-lg object-cover" />
-            <span className="font-display text-lg font-bold text-foreground">SafePlus</span>
-          </Link>
-          <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-6 text-sm font-medium text-foreground">
-            <a href="#features" className="hover:text-[#f48e39] transition-colors">
-              Features
-            </a>
-            <a href="#security" className="hover:text-[#f48e39] transition-colors">
-              Security
-            </a>
-            <a href="#faq" className="hover:text-[#f48e39] transition-colors">
-              FAQ
-            </a>
-            {/* <a href="#blog" className="hover:text-primary transition-colors">
-              Blog
-            </a> */}
-          </div>
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="rounded-full text-foreground hover:bg-secondary"
-              onClick={() => setIsDark((v) => !v)}
-            >
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </Button>
-            <Button
-              size="sm"
-              className="rounded-full bg-foreground px-4 text-background hover:bg-foreground/90"
-              onClick={() => {
-                document.getElementById("get-the-app")?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              Get the app
-            </Button>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
@@ -805,15 +774,7 @@ export default function Landing() {
       */}
 
       {/* Footer */}
-      <footer className="border-t border-border py-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="SafePlus logo" className="h-6 w-6 rounded-md object-cover" />
-            <span className="font-display text-sm font-semibold text-foreground">SafePlus</span>
-          </div>
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} SafePlus. All rights reserved.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

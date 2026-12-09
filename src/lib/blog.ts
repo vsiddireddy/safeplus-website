@@ -1,0 +1,63 @@
+// Blog posts are plain Markdown files in src/content/blog. Each one starts with a
+// frontmatter block (title, description, date, icon) followed by the article body.
+// Adding a file here is all it takes to publish a post: it shows up on /blog, gets
+// its own /blog/<slug> page, and is picked up by the prerender step for crawlers.
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+import { format, parseISO } from "date-fns";
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  icon: string;
+  html: string;
+};
+
+const raw = import.meta.glob("/src/content/blog/*.md", {
+  query: "?raw",
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+
+function parseFrontmatter(src: string) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
+  if (!match) return { data: {} as Record<string, string>, body: src };
+
+  const data: Record<string, string> = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const entry = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line.trim());
+    if (entry) data[entry[1]] = entry[2].replace(/^["']|["']$/g, "");
+  }
+  return { data, body: src.slice(match[0].length) };
+}
+
+marked.setOptions({ gfm: true, breaks: false });
+
+export const posts: BlogPost[] = Object.entries(raw)
+  .map(([file, src]) => {
+    const { data, body } = parseFrontmatter(src);
+    const slug = file.split("/").pop()!.replace(/\.md$/, "");
+    return {
+      slug,
+      title: data.title ?? slug,
+      description: data.description ?? "",
+      date: data.date ?? "",
+      icon: data.icon ?? "Shield",
+      html: DOMPurify.sanitize(marked.parse(body) as string),
+    };
+  })
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+export function getPost(slug?: string) {
+  return slug ? posts.find((post) => post.slug === slug) : undefined;
+}
+
+export function formatDate(date: string) {
+  try {
+    return format(parseISO(date), "MMM d, yyyy");
+  } catch {
+    return date;
+  }
+}

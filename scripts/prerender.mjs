@@ -13,6 +13,16 @@ const DIST = path.resolve(__dirname, "..", "dist");
 // Public, indexable routes. Add new marketing pages here.
 export const ROUTES = ["/"];
 
+// Every Markdown file in src/content/blog is a published post, so each one gets its
+// own prerendered page without the route list having to be kept in sync by hand.
+const BLOG_DIR = path.resolve(__dirname, "..", "src", "content", "blog");
+if (fs.existsSync(BLOG_DIR)) {
+  ROUTES.push("/blog");
+  for (const file of fs.readdirSync(BLOG_DIR)) {
+    if (file.endsWith(".md")) ROUTES.push(`/blog/${file.replace(/\.md$/, "")}`);
+  }
+}
+
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
