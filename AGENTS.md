@@ -1,0 +1,1 @@
+- Images the site shows are bundled files in src/assets, not Lovable CDN asset pointers: the live site is hosted on GitHub Pages, which cannot serve /__l5e asset URLs.
