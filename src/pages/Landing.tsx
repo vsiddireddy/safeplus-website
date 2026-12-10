@@ -147,9 +147,34 @@ export default function Landing() {
   });
 
   useEffect(() => {
-    if (hash === "#get-the-app") {
-      document.getElementById("get-the-app")?.scrollIntoView({ behavior: "smooth" });
-    }
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+
+    const scrollToSection = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: Math.min(top, max), behavior: "smooth" });
+    };
+
+    // The page keeps growing while its images and fonts load, so one scroll
+    // clamps to a stale page height and stops short of the section. Keep
+    // re-scrolling until the section is in view or the page bottom is reached.
+    let timer = 0;
+    const startedAt = Date.now();
+    const check = () => {
+      const atBottom = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 4;
+      const reached = Math.abs(el.getBoundingClientRect().top) <= 4;
+      if (!reached && !atBottom && Date.now() - startedAt < 2000) {
+        scrollToSection();
+        timer = window.setTimeout(check, 250);
+      }
+    };
+
+    scrollToSection();
+    timer = window.setTimeout(check, 250);
+
+    return () => window.clearTimeout(timer);
   }, [hash]);
 
   useEffect(() => {
