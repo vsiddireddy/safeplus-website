@@ -23,7 +23,7 @@ export default function Blog() {
           SafePlus Blog
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
-          Welcome to the SafePlus blog — your hub for app updates, privacy ideas, and practical
+          Welcome to the SafePlus blog. Your hub for app updates, privacy ideas, and practical
           how-to's from the team behind SafePlus. Follow along as we keep building the easiest way
           to keep your digital life organized and protected.
         </p>
