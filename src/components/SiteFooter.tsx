@@ -13,7 +13,7 @@ export function SiteFooter() {
           <Link to="/blog" className="transition-colors hover:text-[#f48e39]">
             Blog
           </Link>
-          <p>© {new Date().getFullYear()} SafePlus. All rights reserved.</p>
+          <p>© 2027 SafePlus. All rights reserved.</p>
         </div>
       </div>
     </footer>
