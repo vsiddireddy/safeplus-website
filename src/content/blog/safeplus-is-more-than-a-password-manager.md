@@ -3,6 +3,7 @@ title: "SafePlus Is More Than a Password Manager"
 description: "Passwords are just the start. SafePlus also keeps your security question answers, your recovery codes, and the everyday numbers you’re always looking up, all in one place on your phone."
 date: 2026-12-19
 icon: KeyRound
+image: security-questions
 ---
 
 ## Fill It In, Wherever You Sign In
