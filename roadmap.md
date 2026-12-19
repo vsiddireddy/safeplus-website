@@ -4,4 +4,5 @@
 - [done] Posts are plain Markdown files; the user sends titles and text and I publish them
 - [done] Add `/blog` and post URLs to `public/sitemap.xml` and the prerender route list
 - [done] Verify in the browser at 393px and 1280px
-- [waiting on user] Placeholder post `src/content/blog/why-your-vault-shouldnt-live-in-the-cloud.md` — replace with the user's own text when they paste it
+- [done] Replace the placeholder with the supplied AutoFill and scanning release article
+- [done] Add "SafePlus Is More Than a Password Manager" with the supplied text, existing download block, and sitemap entry; verified listing and download link on desktop and phone
