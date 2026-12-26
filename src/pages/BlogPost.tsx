@@ -58,11 +58,30 @@ export default function BlogPost() {
         <p className="mt-4 text-lg text-muted-foreground">{post.description}</p>
 
         {post.image ? (
-          <img
-            src={post.image}
-            alt={post.title}
-            className="mx-auto mt-8 block max-h-[520px] w-auto max-w-full rounded-3xl"
-          />
+          post.imageHref ? (
+            <a
+              href={post.imageHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-auto mt-8 block w-fit max-w-full rounded-3xl"
+            >
+              <img
+                src={post.image}
+                alt={post.imageAlt || post.title}
+                width={post.imageWidth}
+                height={post.imageHeight}
+                className="block max-h-[520px] max-w-full rounded-3xl"
+              />
+            </a>
+          ) : (
+            <img
+              src={post.image}
+              alt={post.imageAlt || post.title}
+              width={post.imageWidth}
+              height={post.imageHeight}
+              className="mx-auto mt-8 block max-h-[520px] max-w-full rounded-3xl"
+            />
+          )
         ) : (
           <BlogThumb icon={post.icon} className="mt-8 h-48 rounded-3xl sm:h-64" />
         )}
@@ -77,7 +96,7 @@ export default function BlogPost() {
             Keep your essentials on your phone
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            SafePlus is free, stores everything locally, and doesn't need an account.
+            {post.ctaDescription || "SafePlus is free, stores everything locally, and doesn't need an account."}
           </p>
           <Link
             to="/#get-the-app"

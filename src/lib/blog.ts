@@ -7,6 +7,7 @@ import DOMPurify from "dompurify";
 import { format, parseISO } from "date-fns";
 import novemberRelease from "@/assets/safeplus-november-2026-release.webp";
 import securityQuestions from "@/assets/safeplus-security-questions.png";
+import alternativeToBadge from "@/assets/alternativeto-badge.png";
 
 export type BlogPost = {
   slug: string;
@@ -15,6 +16,11 @@ export type BlogPost = {
   date: string;
   icon: string;
   image: string;
+  imageAlt: string;
+  imageWidth: number | undefined;
+  imageHeight: number | undefined;
+  imageHref: string;
+  ctaDescription: string;
   html: string;
 };
 
@@ -23,6 +29,7 @@ export type BlogPost = {
 const IMAGES: Record<string, string> = {
   "november-2026-release": novemberRelease,
   "security-questions": securityQuestions,
+  "alternativeto-badge": alternativeToBadge,
 };
 
 const raw = import.meta.glob("/src/content/blog/*.md", {
@@ -56,6 +63,11 @@ export const posts: BlogPost[] = Object.entries(raw)
       date: data.date ?? "",
       icon: data.icon ?? "Shield",
       image: data.image ? IMAGES[data.image] ?? "" : "",
+      imageAlt: data.imageAlt ?? "",
+      imageWidth: data.imageWidth ? Number(data.imageWidth) : undefined,
+      imageHeight: data.imageHeight ? Number(data.imageHeight) : undefined,
+      imageHref: data.imageHref ?? "",
+      ctaDescription: data.ctaDescription ?? "",
       html: DOMPurify.sanitize(marked.parse(body) as string),
     };
   })
